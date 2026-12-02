@@ -2348,6 +2348,42 @@
         // =========================================================================
         // BASE DE DONNÉES DES PASSAGES D'ÂGE (AGE_UPS_DATA) POUR TOUTES LES CIVS
         // =========================================================================
+
+        // Bannières officielles des civilisations (wiki Age of Empires, CDN static.wikia.nocookie.net)
+        const CIV_FLAGS = {
+    english: "https://static.wikia.nocookie.net/ageofempires/images/6/6e/English_AoE4.png/revision/latest?cb=20220217224923",
+    french: "https://static.wikia.nocookie.net/ageofempires/images/5/5a/French_AoE4.png/revision/latest?cb=20220217224930",
+    hre: "https://static.wikia.nocookie.net/ageofempires/images/5/58/HRE_AoE4.png/revision/latest?cb=20220217224937",
+    rus: "https://static.wikia.nocookie.net/ageofempires/images/5/5d/Rus_AoE4.png/revision/latest?cb=20220217224946",
+    chinese: "https://static.wikia.nocookie.net/ageofempires/images/2/20/Chinese_AoE4.png/revision/latest?cb=20220217224855",
+    delhi: "https://static.wikia.nocookie.net/ageofempires/images/f/fb/Delhi_Sultanate_AoE4.png/revision/latest?cb=20220217224907",
+    mongols: "https://static.wikia.nocookie.net/ageofempires/images/7/70/Mongols_AoE4.png/revision/latest?cb=20220217224918",
+    abbasid: "https://static.wikia.nocookie.net/ageofempires/images/d/d5/Abbasid_Dynasty_AoE4.png/revision/latest?cb=20220217224803",
+    ottomans: "https://static.wikia.nocookie.net/ageofempires/images/2/2a/Ottomans_AoE4.png/revision/latest?cb=20220913182708",
+    malians: "https://static.wikia.nocookie.net/ageofempires/images/b/bd/Malians_AoE4.png/revision/latest?cb=20220913182643",
+    byzantines: "https://static.wikia.nocookie.net/ageofempires/images/b/bd/Byzantines_AoE4.png/revision/latest?cb=20231114200235",
+    japanese: "https://static.wikia.nocookie.net/ageofempires/images/3/39/Japanese_AoE4.png/revision/latest?cb=20250408193927",
+    ayyubids: "https://static.wikia.nocookie.net/ageofempires/images/c/ce/Ayyubids_AoE4.png/revision/latest?cb=20231114200329",
+    jeanne: "https://static.wikia.nocookie.net/ageofempires/images/f/fd/Jeanne_d_Arc_AoE4.png/revision/latest?cb=20251028035815",
+    order_of_dragon: "https://static.wikia.nocookie.net/ageofempires/images/5/50/Order_of_the_Dragon_AoE4.png/revision/latest?cb=20231114200353",
+    zhuxi: "https://static.wikia.nocookie.net/ageofempires/images/0/0b/Zhu_Xis_Legacy_AoE4.png/revision/latest?cb=20231114200332",
+    lancaster: "https://static.wikia.nocookie.net/ageofempires/images/5/53/House_of_Lancaster_AoE4.png/revision/latest?cb=20251028033123",
+    templars: "https://static.wikia.nocookie.net/ageofempires/images/a/ae/Knights_Templar_AoE4.png/revision/latest?cb=20251028033039",
+    golden_horde: "https://static.wikia.nocookie.net/ageofempires/images/2/2d/Golden_Horde_AoE4.png/revision/latest?cb=20250819212026",
+    macedonian: "https://static.wikia.nocookie.net/ageofempires/images/7/70/Macedonian_Dynasty_AoE4.png/revision/latest?cb=20250819212018",
+    sengoku: "https://static.wikia.nocookie.net/ageofempires/images/3/35/Sengoku_Daimyo_AoE4.png/revision/latest?cb=20250819212022",
+    tughlaq: "https://static.wikia.nocookie.net/ageofempires/images/e/e1/Tughlaq_Dynasty_AoE4.png/revision/latest?cb=20250819212030",
+    jin: "https://static.wikia.nocookie.net/ageofempires/images/e/ef/Jin_Dynasty_AoE4.png/revision/latest?cb=20260505125832",
+    vikings: "https://static.wikia.nocookie.net/ageofempires/images/7/7c/Vikings_AoE4.png/revision/latest?cb=20261010035608",
+    scottish: "https://static.wikia.nocookie.net/ageofempires/images/9/98/Scots_AoE4.png/revision/latest?cb=20261009184256",
+        };
+
+        function civFlag(civ, cls) {
+            const url = CIV_FLAGS[civ && civ.id];
+            if (!url) return `<span class="${cls} inline-flex items-center justify-center">${civ ? civ.emblem : ""}</span>`;
+            return `<img src="${url}" alt="${civ.name}" class="${cls} shrink-0 rounded object-contain bg-slate-900" loading="lazy" onerror="this.outerHTML='${civ.emblem}'">`;
+        }
+
         const AGE_UPS_DATA = {
             english: {
                 mechanicLabel: "Monuments Classiques (2 choix par transition d'âge)",
@@ -2827,16 +2863,16 @@
                     {
                         age: "Âge II (Féodal)",
                         options: [
-                            { id: "temp_dawn", name: "Commanderie de l'Aube (Frères)", tag: "Cavalerie / Raid", color: "crimson", unlocks: ["Débloque les Frères Chevaliers", "Point de ralliement fortifié"], advantage: "Offre une cavalerie lourde résistante dès l'Âge II.", whenToPick: "Pour prendre l'initiative ou contrôler le terrain." },
                             { id: "temp_hospitallers", name: "Commanderie des Hospitaliers", tag: "Soin / Tenue", color: "emerald", unlocks: ["Soutien médical et durabilité des troupes", "Économie de soins"], advantage: "Réduit les pertes lors des affrontements répétés.", whenToPick: "Contre des adversaires jouant l'attrition." },
+                            { id: "temp_dawn", name: "Commanderie de l'Aube (Frères)", tag: "Cavalerie / Raid", color: "crimson", unlocks: ["Débloque les Frères Chevaliers", "Point de ralliement fortifié"], advantage: "Offre une cavalerie lourde résistante dès l'Âge II.", whenToPick: "Pour prendre l'initiative ou contrôler le terrain." },
                             { id: "temp_serjeants", name: "Commanderie des Sergents", tag: "Défense / Infanterie", color: "blue", unlocks: ["Débloque les Sergents Templiers", "Ligne défensive"], advantage: "Fournit une infanterie lourde polyvalente.", whenToPick: "Pour sécuriser une position ou contrer un rush." }
                         ]
                     },
                     {
                         age: "Âge III (Châteaux)",
                         options: [
-                            { id: "temp_genoese", name: "Commanderie de Gênes", tag: "Arbalètes / Anti-Armure", color: "crimson", unlocks: ["Puissance anti-cavalerie et anti-armure", "Soutien distance"], advantage: "Détruit les unités lourdes adverses.", whenToPick: "Face à des masses de Chevaliers ou Hommes d'armes." },
                             { id: "temp_pilgrims", name: "Commanderie des Pèlerins", tag: "Or / Piété", color: "amber", unlocks: ["Booste les revenus de pèlerinage et reliques", "Économie"], advantage: "Fournit de l'or supplémentaire sur la durée.", whenToPick: "Pour soutenir l'économie en milieu de partie." },
+                            { id: "temp_genoese", name: "Commanderie de Gênes", tag: "Arbalètes / Anti-Armure", color: "crimson", unlocks: ["Puissance anti-cavalerie et anti-armure", "Soutien distance"], advantage: "Détruit les unités lourdes adverses.", whenToPick: "Face à des masses de Chevaliers ou Hommes d'armes." },
                             { id: "temp_outremer", name: "Commanderie d'Outremer", tag: "Contrôle Map", color: "blue", unlocks: ["Renforce la projection de carte", "Tenue"], advantage: "Aide à tenir les objectifs avancés.", whenToPick: "Sur cartes disputées au centre." }
                         ]
                     },
@@ -3170,7 +3206,7 @@
                                 : "bg-slateCard/45 hover:bg-slateHover/80 border-slate-800/80 text-slate-300 hover:border-slate-700"
                         }">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="text-lg shrink-0">${civ.emblem}</span>
+                            ${civFlag(civ, "w-6 h-6")}
                             <div class="min-w-0">
                                 <div class="text-sm font-semibold truncate ${isSelected ? "text-royalGoldLight" : "text-slate-100"}">${civ.name}</div>
                                 <div class="text-[11px] text-slate-400 truncate">${civ.styles.join(" • ")}</div>
@@ -3237,8 +3273,8 @@
             document.getElementById("civ-tagline").textContent = civ.tagline;
             document.getElementById("civ-summary").textContent = civ.summary;
             document.getElementById("civ-dlc-badge").textContent = civ.dlc;
-            document.getElementById("civ-emblem-box").textContent = civ.emblem;
-            document.getElementById("civ-bg-emblem").innerHTML = `<span class="text-8xl select-none">${civ.emblem}</span>`;
+            document.getElementById("civ-emblem-box").innerHTML = civFlag(civ, "w-8 h-8");
+            document.getElementById("civ-bg-emblem").innerHTML = civFlag(civ, "w-28 h-28 select-none");
             document.getElementById("civ-difficulty").innerHTML = `
                 <span>Difficulté :</span>
                 <span class="inline-flex items-center gap-0.5">${renderDifficultyStars(civ.difficulty)}</span>
@@ -3882,7 +3918,7 @@
                     <div class="space-y-1.5">
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="px-3 py-1 rounded-full text-xs font-bold border ${verdict.badgeClass}">${verdict.label}</span>
-                            <span class="text-xs text-slate-400 font-medium">${myCiv.emblem} ${myCiv.name} vs ${enemyCiv.emblem} ${enemyCiv.name}</span>
+                            <span class="text-xs text-slate-400 font-medium inline-flex items-center gap-1.5">${civFlag(myCiv, "w-4 h-4")} ${myCiv.name} vs ${civFlag(enemyCiv, "w-4 h-4")} ${enemyCiv.name}</span>
                         </div>
                         <p class="text-sm text-slate-200 leading-relaxed">${verdict.summary}</p>
                         <p class="text-xs text-slate-400"><strong class="text-royalGoldLight">Lecture du duel :</strong> ${specificMatchupNote}</p>
@@ -4009,7 +4045,7 @@
                 <div class="rounded-xl bg-slateDeep border border-slate-800 p-4 space-y-3">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2">
-                            <span class="text-2xl">${c.emblem}</span>
+                            <span class="text-2xl">${civFlag(c, "w-8 h-8")}</span>
                             <div>
                                 <div class="font-display font-bold text-base text-white">${c.name}</div>
                                 <div class="text-xs text-royalGold">${c.tagline}</div>
